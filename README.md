@@ -84,7 +84,7 @@ The profile also carries `metrics` (T30, EDT, C80, Ts per octave band), `seconds
 (`src/index.mjs`). The package is not published on npm; depend on it from GitHub:
 
 ```json
-{ "dependencies": { "strudel-cave": "github:ocasazza/strudel-cave#v0.1.0" } }
+{ "dependencies": { "strudel-cave": "github:olivecasazza/strudel-cave#v0.1.0" } }
 ```
 
 ```js
@@ -95,7 +95,7 @@ import { buildProfile } from 'strudel-cave/core'
 
 ```nix
 {
-  inputs.strudel-cave.url = "github:ocasazza/strudel-cave";
+  inputs.strudel-cave.url = "github:olivecasazza/strudel-cave";
   # packages.default installs $out/share/strudel-cave and $out/bin/strudel-cave;
   # overlays.default adds the package to nixpkgs.
 }

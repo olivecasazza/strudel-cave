@@ -42,7 +42,7 @@ stdenvNoCC.mkDerivation {
 
   meta = {
     description = "Procedural 2D caves and ray-traced reverb profiles for Strudel";
-    homepage = "https://github.com/ocasazza/strudel-cave";
+    homepage = "https://github.com/olivecasazza/strudel-cave";
     license = lib.licenses.mit;
     mainProgram = "strudel-cave";
   };
