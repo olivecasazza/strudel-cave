@@ -135,12 +135,15 @@ and EDT, and before analysing a recording. Mean errors, 500 Hz to 2 kHz:
 | Bound | 10 % | 10 % | 2 dB |
 | Published textbook absorption, scattering 0.1, ten pairs | 30 %, not met | 45 %, not met | 3.8 dB, not met |
 | Measured mean given to every pair | 7 % | 22 % | 2.2 dB |
-| Absorption fitted to the T20 of one pair, other nine predicted | 46 %, not met | 68 %, not met | 7.9 dB, not met |
+| Absorption fitted to the T20 of one pair, other nine predicted | 48 %, not met | 40 %, not met | 3.5 dB, not met |
 | That one recording reused for the other nine | 12 % | 34 % | 4.1 dB |
 
-The fit went the wrong way: with scattering 0.1 the simulated decay at the fitted pair has a long
-tail, so matching its T20 raised the absorption. T20 of a single position is a poor target in a hall
-with parallel reflecting surfaces.
+The fit multiplied the published absorption by 0.42, 1.01 and 1.55 at 500, 1000 and 2000 Hz. T20 at
+a single position is a poor target in a hall with parallel reflecting surfaces: matching it there
+left the other positions no better predicted.
+
+This is the second run of the fit. The first scaled only the scored bands, and sound from the
+others leaked into them; it gave 46 %, 68 % and 7.9 dB. The rules did not change.
 
 Found afterwards, so not a validation: half the published absorption with scattering 0.3 gives 8 %,
 10 % and 0.65 dB over all ten pairs. Eyring's formula with the published absorption gives about

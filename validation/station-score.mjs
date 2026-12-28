@@ -48,6 +48,8 @@ const scale = OCTAVE_BANDS.map(() => 1);
 for (let i = 0; i < 6; i++) {
   const p = predict(FIT, absorption, { rays: 20000, bands, scale });
   for (const fc of bands) scale[OCTAVE_BANDS.indexOf(fc)] *= p[fc].mean.t20 / measured[FIT][fc].t20;
+  // Unscored bands take the nearest fitted scale: their sound leaks through the octave filters.
+  scale.fill(scale[2], 0, 2).fill(scale[4], 5);
 }
 console.log('\nabsorption scale', bands.map((fc) => `${fc}: ${scale[OCTAVE_BANDS.indexOf(fc)].toFixed(2)}`).join(', '));
 const rest = PAIRS.filter((p) => p !== FIT);
