@@ -1,0 +1,26 @@
+{
+  "source": "Sundstrom, Elvander and Jakobsson, FLAIR (Lund University), CC BY 4.0, https://doi.org/10.5281/zenodo.17037517",
+  "registered": "Written before any recording was analysed. Known beforehand: the scan, the positions and that recordings last 0.37 s.",
+  "purpose": "test on an unseen room the fit that replaces the one that failed at the station: T20, EDT and C80 together, with scattering free",
+  "bands": [
+    500,
+    1000,
+    2000
+  ],
+  "geometry": "rectangular room of the size of the scan; no lamps, wall recesses or curtain. One absorption per band and one scattering value for every surface. The loudspeakers are treated as omnidirectional; their directivity is not published.",
+  "fit": "speaker 0, microphones 22, 67 and 112 (the middle of each block of 45): minimise the sum over microphones and bands of squared T20 and EDT errors over 10 % and C80 errors over 2 dB. Scattering from 0.1, 0.3, 0.6, 0.9; absorption 0.05 to 0.8 in steps of a factor 1.15",
+  "fitMicrophones": [
+    22,
+    67,
+    112
+  ],
+  "test": "the other 267 pairs",
+  "bounds": {
+    "t20": 0.1,
+    "edt": 0.1,
+    "c80": 2
+  },
+  "rule": "mean of |predicted - measured| over pairs and bands at most the bound",
+  "positionRule": "the error must also be at most half that of giving every pair the mean of the three fitted recordings",
+  "runs": "once"
+}

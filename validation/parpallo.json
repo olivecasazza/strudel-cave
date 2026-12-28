@@ -1,0 +1,12 @@
+{
+  "source": "J. Jimenez, Estudio de las Caracteristicas Acusticas de la Cueva del Parpallo, Universitat Politecnica de Valencia, 2008, http://nojigon.webs.upv.es/pdf/2008-PFC-Jimenez-Cueva_del_Parpallo.pdf",
+  "registered": "Written after reading the plan, the section and the thesis text, before any measured chart was opened. Known beforehand from the text: reverberation time 1 to 1.4 s, EDT 0.7 to 1 s, EDT above reverberation time only at S1-R2, D50 45 to 70 %.",
+  "bands": [500, 1000, 2000],
+  "calibration": "one absorption per band for every surface, fitted to the T20-based reverberation time of S1-R1 only; scattering 0.3, from the thesis's rock value, not fitted",
+  "holdout": ["S1R2", "S1R3", "S2R1", "S2R2", "S2R3"],
+  "rule": "for each metric, the mean over hold-out pairs and bands of |predicted - measured| must be at most the bound",
+  "bounds": { "t20": 0.1, "edt": 0.1, "c50": 2 },
+  "boundNote": "2 JND: relative for t20 and edt, dB for c50. c50 is scored only at bands the thesis plots.",
+  "nullRule": "for edt and c50, the error must also be at most half that of a model that gives S1-R1's measured values everywhere. Not applied to t20, which is expected to vary little by position.",
+  "sensitivity": "positions moved 0.5 m, scattering 0.1 and 0.6, transducer height 1.2 m, and a smaller mouth are reported and do not change the verdict"
+}

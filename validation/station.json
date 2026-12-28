@@ -1,0 +1,17 @@
+{
+  "source": "Hladek and Seeber, Underground station environment (Theresienstrasse, Munich), CC BY-NC 4.0, https://doi.org/10.5281/zenodo.6025631",
+  "registered": "Written before any recording of the station was analysed. The description document had been read: it gives T30 (2.05, 1.71, 1.47 s) and EDT (1.42, 1.19, 1.00 s) at 500, 1000 and 2000 Hz averaged over the pairs more than 5 m apart. No per-position value and no C80 had been seen.",
+  "bands": [500, 1000, 2000],
+  "pairs": "dodecahedron at S4 and S10, microphones R1 to R5",
+  "geometry": "published 56-face model, calibrated to a laser scan; tunnel mouths and ceiling openings to the upper floor absorb everything; the escalator is a flight of 1 m steps; the smallest signs are left out",
+  "materials": "published textbook absorption, unchanged; scattering is not published, so 0.1 everywhere",
+  "bounds": { "t20": 0.1, "edt": 0.1, "c80": 2 },
+  "rule": "published: mean over the ten pairs and three bands of |predicted - measured| at most the bound",
+  "positionRule": "the error must also be at most half that of a model giving every pair the measured mean of its band",
+  "fitted": {
+    "method": "scale all absorption, per band, until T20 at S10_R5 matches its recording; predict the other nine pairs",
+    "rule": "same bounds, and at most half the error of reusing the S10_R5 recording everywhere"
+  },
+  "reported": "published materials with scattering 0.3; published materials with the track bed as terrazzo, as in the 28- and 187-face models; the score of a perfect model",
+  "runs": "once"
+}

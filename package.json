@@ -1,0 +1,30 @@
+{
+  "name": "strudel-cave",
+  "version": "0.1.0",
+  "description": "Procedural 2D caves and ray-traced reverb profiles for Strudel",
+  "license": "MIT",
+  "author": "Olive Casazza",
+  "repository": { "type": "git", "url": "git+https://github.com/ocasazza/strudel-cave.git" },
+  "bugs": { "url": "https://github.com/ocasazza/strudel-cave/issues" },
+  "homepage": "https://github.com/ocasazza/strudel-cave#readme",
+  "keywords": ["strudel", "tidalcycles", "livecoding", "reverb", "impulse-response", "procedural-generation"],
+  "engines": { "node": ">=22" },
+  "files": ["src", "serve.mjs", "examples"],
+  "bin": { "strudel-cave": "./serve.mjs" },
+  "sideEffects": false,
+  "type": "module",
+  "main": "src/strudel.mjs",
+  "exports": {
+    ".": "./src/strudel.mjs",
+    "./core": "./src/index.mjs"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "test:validation": "node --test \"validation/*.test.mjs\"",
+    "validate": "node validation/report.mjs",
+    "fetch-data": "node validation/fetch.mjs",
+    "extract-reference": "node validation/extract-reference.mjs",
+    "calibrate": "node validation/calibrate.mjs",
+    "serve": "node serve.mjs"
+  }
+}

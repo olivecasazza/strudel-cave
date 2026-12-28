@@ -1,0 +1,11 @@
+{
+  "source": "Aspoeck, Brinkmann, Ackermann, Weinzierl, Vorlaender: BRAS, Benchmark for Room Acoustical Simulation, scene 9 (seminar room), CC BY-SA 4.0, https://doi.org/10.14279/depositonce-6726.2",
+  "registered": "Written before any recording of scene 9 was read or analysed. The published fitted absorption, which was derived from the measured reverberation time, had been seen.",
+  "bands": [500, 1000, 2000],
+  "pairs": "dodecahedron loudspeaker, LS1 and LS2 with MP1 to MP5",
+  "rule": "mean over pairs and bands of |predicted - measured| at most the bound, with the initial absorption estimates and published scattering; nothing is fitted",
+  "bounds": { "t20": 0.1, "edt": 0.1, "c80": 2 },
+  "boundNote": "2 JND: relative for t20 and edt, dB for c80",
+  "reported": "the same with the fitted absorption (t20 is then not independent); the error a perfect model would score, from single synthesised responses; and the error of a model giving every pair the simulated mean",
+  "reading": "All met: errors in the caves come from their geometry or data. t20 not met with initial but met with fitted absorption, and edt and c80 met with fitted: the materials were wrong, not the simulator. edt or c80 not met with fitted absorption: the simulator is at fault even in a simple room."
+}

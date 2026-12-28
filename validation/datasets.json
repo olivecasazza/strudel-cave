@@ -1,0 +1,241 @@
+{
+  "base": "https://webfiles.york.ac.uk/OPENAIR/IRs/",
+  "licence": "CC BY 4.0",
+  "attribution": "www.openairlib.net (OpenAIR, University of York)",
+  "sites": {
+    "maes-howe": {
+      "kind": "stone chamber",
+      "tier": "geometry",
+      "source": "https://web.archive.org/web/20241119071010/https://www.openair.hosted.york.ac.uk/?page_id=602",
+      "published": {
+        "shape": "almost cubic, 4.6 m",
+        "volumeM3": 100,
+        "temperatureC": 10,
+        "sourcePosition": "centre of chamber, 1.5 m high",
+        "receiverPosition": "centre of wall opposite entrance, 1.5 m high, 2 m from source",
+        "t30": {
+          "250": 0.64,
+          "500": 0.58,
+          "1000": 0.51,
+          "2000": 0.47,
+          "file": "mh"
+        }
+      },
+      "files": [
+        {
+          "id": "mh",
+          "path": "maes-howe/b-format/mh3_000_bformat_48k.wav",
+          "channel": 0,
+          "sha256": "0b68eb5ae862a7f0e45c97a1eeb4c332e9dc98dfd10f3444d7812254a94cdbb0"
+        }
+      ]
+    },
+    "innocent-railway-tunnel": {
+      "kind": "masonry tunnel",
+      "tier": "geometry",
+      "source": "https://web.archive.org/web/20250213035726/https://www.openair.hosted.york.ac.uk/?page_id=525",
+      "published": {
+        "shape": "517 m long, straight, half-elliptical section 6 m wide and 4.5 m high, both ends open, tarmac floor",
+        "volumeM3": 13000,
+        "temperatureC": 17,
+        "lateralOffset": "0.5 m from the side wall (tunnel_cross_section.png)",
+        "heightConflict": "Read Me: source and receiver 1.5 m high; tunnel_cross_section.png and transducer_locations.png: 0.5 m",
+        "positions": {
+          "middle": "about the middle of the tunnel, source and receiver 10 m apart",
+          "e": "source 7.5 m inside the south-east portal, receiver 2.5 m inside",
+          "f": "source 55 m inside the south-east portal, receiver 50 m inside"
+        },
+        "excluded": "a, b, c have a transducer outside the portal; d has the receiver in the portal plane",
+        "t30": {
+          "250": 4.88,
+          "500": 3.72,
+          "1000": 2.82,
+          "2000": 1.96,
+          "file": "f-1way"
+        }
+      },
+      "files": [
+        {
+          "id": "middle-4way",
+          "path": "innocent-railway-tunnel/mono/middle_tunnel_4way_mono.wav",
+          "channel": 0,
+          "sha256": "4a99370f34b2d57816e0efb9c2f4246e040786c649356265c2df0fd345034918"
+        },
+        {
+          "id": "middle-1way",
+          "path": "innocent-railway-tunnel/mono/middle_tunnel_1way_mono.wav",
+          "channel": 0,
+          "sha256": "47477b99fdca3b02ecc89199792019fd900a0d56def247fa5e113a689bcfa4e8"
+        },
+        {
+          "id": "e-4way",
+          "path": "innocent-railway-tunnel/mono/tunnel_entrance_e_4way_mono.wav",
+          "channel": 0,
+          "sha256": "8b4e59c61cd07f053004b303bd0ecf02f12b87cb362df13470706d9c11d98106"
+        },
+        {
+          "id": "e-1way",
+          "path": "innocent-railway-tunnel/mono/tunnel_entrance_e_1way_mono.wav",
+          "channel": 0,
+          "sha256": "6eb59587328f1fe70b4360eed9091e82d0092d0199636d432e11e0a6158ebbd3"
+        },
+        {
+          "id": "f-4way",
+          "path": "innocent-railway-tunnel/mono/tunnel_entrance_f_4way_mono.wav",
+          "channel": 0,
+          "sha256": "d181d386ffe273ae4f645810032d628817230f263a4b3956a749b1c9dbf4e925"
+        },
+        {
+          "id": "f-1way",
+          "path": "innocent-railway-tunnel/mono/tunnel_entrance_f_1way_mono.wav",
+          "channel": 0,
+          "sha256": "0a52fc1c600c8c25c5a98f477626e1040f7df992c73aed8b9116c36dd989efe8"
+        }
+      ]
+    },
+    "creswell-crags": {
+      "kind": "natural limestone cave",
+      "tier": "population",
+      "source": "https://web.archive.org/web/20240921040355/https://www.openair.hosted.york.ac.uk/?page_id=441",
+      "published": {
+        "positions": "main-level files are the cave interior (T30 0.5-0.6 s); file-name tags only, no plan, dimensions or coordinates",
+        "t30": {
+          "250": 0.88,
+          "500": 0.73,
+          "1000": 0.56,
+          "2000": 0.46,
+          "file": "main-main"
+        }
+      },
+      "files": [
+        {
+          "id": "main-main",
+          "path": "creswell-crags/b-format/1_s_mainlevel_r_mainlevel.wav",
+          "channel": 0,
+          "sha256": "8c1994c758d1b7f9bb658d1a1c32e56dced39ff545197ada84909e2cf2e8e3eb"
+        },
+        {
+          "id": "main-main2",
+          "path": "creswell-crags/b-format/1_s_mainlevel_r_mainlevel2.wav",
+          "channel": 0,
+          "sha256": "1ac38337fcfa98a9c5bc35a93821f8c60e66e0fffa3b9ccb8e1665713268dda9"
+        },
+        {
+          "id": "main-mouth",
+          "path": "creswell-crags/b-format/2_s_mainlevel_r_mouth.wav",
+          "channel": 0,
+          "sha256": "f94c081ff4384e974c809a41192d8a6bc1421e3212490d03451d6da373e5e8bf"
+        },
+        {
+          "id": "main-furtherin",
+          "path": "creswell-crags/b-format/3_s_mainlevel_r_furtherin.wav",
+          "channel": 0,
+          "sha256": "e9ea8a21066d3036d800259cd18457e7f240f77aaefe09376d5a5176cb159412"
+        }
+      ]
+    },
+    "gill-heads-mine": {
+      "kind": "disused mine working",
+      "tier": "population",
+      "source": "https://web.archive.org/web/20250114000539/https://www.openair.hosted.york.ac.uk/?page_id=494",
+      "published": {
+        "positions": "two sites within 30 m of the entrance; no plan, dimensions or coordinates",
+        "t30": {
+          "250": 1.12,
+          "500": 0.88,
+          "1000": 0.71,
+          "2000": 0.64,
+          "file": "site2-2way"
+        }
+      },
+      "files": [
+        {
+          "id": "site1-1way",
+          "path": "gill-heads-mine/mono/mine_site1_1way_mono.wav",
+          "channel": 0,
+          "sha256": "2391fbc6c1d3926ee20ef60857bba2072f58ce1559fa9a17637b1eba37cd5730"
+        },
+        {
+          "id": "site1-2way",
+          "path": "gill-heads-mine/mono/mine_site1_2way_mono.wav",
+          "channel": 0,
+          "sha256": "e03f8d5048663f857edd0c6a98937403a28af99cda31d7083662dafd29763960"
+        },
+        {
+          "id": "site2-1way",
+          "path": "gill-heads-mine/mono/mine_site2_1way_mono.wav",
+          "channel": 0,
+          "sha256": "9f200eb90757426023c365ee9cb6951a3d22859648f752227033fd5103a0624d"
+        },
+        {
+          "id": "site2-2way",
+          "path": "gill-heads-mine/mono/mine_site2_2way_mono.wav",
+          "channel": 0,
+          "sha256": "d81841007cc7055076cb824a575f4cd2d4e2caf917cc2f306cc2ac42d2b596fe"
+        }
+      ]
+    },
+    "jack-lyons-concert-hall": {
+      "kind": "concert hall",
+      "tier": "contrast",
+      "source": "https://webfiles.york.ac.uk/OPENAIR/IRs/jack-lyons-concert-hall-university-york/",
+      "published": {},
+      "files": [
+        {
+          "id": "lp1",
+          "path": "jack-lyons-concert-hall-university-york/b-format/rir_jack_lyons_lp1_96k.wav",
+          "channel": 0,
+          "sha256": "dd4b4b45a7466787fca4076e361b206334f1731c029254494b5254c2847750aa"
+        },
+        {
+          "id": "lp3",
+          "path": "jack-lyons-concert-hall-university-york/b-format/rir_jack_lyons_lp3_96k.wav",
+          "channel": 0,
+          "sha256": "4c07da968bf21f18f23fea040d127353111f85dd50add1210ea7b62e48783e89"
+        }
+      ]
+    },
+    "arthur-sykes-rymer-auditorium": {
+      "kind": "auditorium",
+      "tier": "contrast",
+      "source": "https://webfiles.york.ac.uk/OPENAIR/IRs/arthur-sykes-rymer-auditorium-university-york/",
+      "published": {},
+      "files": [
+        {
+          "id": "s1r4",
+          "path": "arthur-sykes-rymer-auditorium-university-york/b-format/s1r4.wav",
+          "channel": 0,
+          "sha256": "1724204d8a5dacce4451766f243101464cb04989e268202f2e4c26aebebed506"
+        },
+        {
+          "id": "s2r6",
+          "path": "arthur-sykes-rymer-auditorium-university-york/b-format/s2r6.wav",
+          "channel": 0,
+          "sha256": "f5f22a6aa13545288cb8f71363c3f43236b7a85c09b28e82fc81ae08397c41c7"
+        }
+      ]
+    },
+    "creswell-crags-gorge": {
+      "kind": "cave mouth and gorge, outdoors",
+      "tier": "outdoor",
+      "source": "https://web.archive.org/web/20240921040355/https://www.openair.hosted.york.ac.uk/?page_id=441",
+      "published": {
+        "note": "Receiver at the foot of Robin Hood Cave; decay 1.2-1.5 s, the dataset description of cave mouths and the gorge. Not a cave interior."
+      },
+      "files": [
+        {
+          "id": "rhc-bottom",
+          "path": "creswell-crags/b-format/1_r_rhcbottom_s_rhc_bottom.wav",
+          "channel": 0,
+          "sha256": "e0cb5f1f278b0cc00fac1c5abb3d43987012d09d4a5f922648a5530893d340fe"
+        },
+        {
+          "id": "rhc-mouth",
+          "path": "creswell-crags/b-format/2_r_rhcbottom_s_rhc_mouth.wav",
+          "channel": 0,
+          "sha256": "5475f39b3d2f6b36d7a67af8cf9dc3b1d95995feaad38b7aaedfdcf40065fbef"
+        }
+      ]
+    }
+  }
+}

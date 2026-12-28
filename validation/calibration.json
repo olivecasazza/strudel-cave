@@ -1,0 +1,53 @@
+{
+  "note": "Fitted to one recording per site; see calibrate.mjs.",
+  "sites": {
+    "maes-howe": {
+      "calibratedOn": "mh, T30 from 250 Hz up; Schroeder frequency 144 Hz",
+      "validFromHz": 250,
+      "scatter": 0.5,
+      "scatterSource": "assumed, not fitted: rough stone slabs, ODEON rough-structure range 0.4-0.5",
+      "alpha": [
+        0.178,
+        0.178,
+        0.2045,
+        0.2196,
+        0.2416,
+        0.2249,
+        0.2192
+      ],
+      "t30Residual": [
+        null,
+        -0.006,
+        -0.004,
+        0.001,
+        0.002,
+        0.002,
+        0.005
+      ]
+    },
+    "innocent-railway-tunnel": {
+      "calibratedOn": "f-4way: T30 in all seven bands for alpha, mid-band EDT for scatter",
+      "validFromHz": 0,
+      "scatter": 0.05,
+      "alpha": [
+        0.0276,
+        0.0384,
+        0.0346,
+        0.0484,
+        0.0629,
+        0.0851,
+        0.054
+      ],
+      "t30Residual": [
+        0.023,
+        0.022,
+        0.016,
+        -0.001,
+        0.005,
+        0.013,
+        -0.016
+      ],
+      "edtError": 0.157
+    }
+  }
+}

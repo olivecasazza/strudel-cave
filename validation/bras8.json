@@ -1,0 +1,24 @@
+{
+  "source": "BRAS scene 8 (laboratory room coupled to a reverberation chamber by a door), CC BY-SA 4.0, https://doi.org/10.14279/depositonce-6726.2",
+  "registered": "Written before any recording of scene 8 was read or analysed. The published fitted absorption had been listed but not compared with a simulation. Primary material set: initial estimates, as for scene 9.",
+  "bands": [
+    500,
+    1000,
+    2000
+  ],
+  "pairs": "dodecahedron; LS1 in the chamber, LS2 in the laboratory; MP3 and MP4 in the laboratory; door open 4.1 and 30.4 degrees",
+  "rule": "mean over the eight cases and bands of |predicted - measured| at most the bound",
+  "bounds": {
+    "t20": 0.1,
+    "edt": 0.1,
+    "c80": 2
+  },
+  "positionRule": "the error must also be at most half that of a model giving every case the measured mean of its band",
+  "reported": "the same with the fitted absorption, which was matched to the measured reverberation time through Eyring's formula; the score of a perfect model",
+  "reading": "Position rule met: the tracer follows how sound differs between places when geometry and materials are known. Position rule not met: it does not, whatever the absolute errors.",
+  "followUp": {
+    "registered": "Written after the first comparison was seen, before this run; run once.",
+    "method": "scale the initial absorption of the laboratory (all its materials) and of the chamber, per band, to the T20 of DoorAngle1 LS2_MP3 and LS1_MP3; predict the four DoorAngle3 cases",
+    "rule": "same bounds, and at most half the error of a model giving each source its door-1 measured value"
+  }
+}

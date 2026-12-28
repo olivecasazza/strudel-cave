@@ -1,0 +1,4 @@
+// Prebake script: declarations are not visible to patterns, so cave goes on globalThis.
+// Paste it into the REPL's prebake setting.
+const m = await import('https://cdn.jsdelivr.net/gh/ocasazza/strudel-cave@v0.1.0/src/strudel.mjs')
+globalThis.cave = m.cave

@@ -1,0 +1,7 @@
+node_modules
+result
+result-*
+.direnv
+.DS_Store
+# Downloaded recordings; their licences may forbid redistribution.
+validation/data

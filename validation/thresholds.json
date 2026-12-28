@@ -1,0 +1,40 @@
+{
+  "registered": "Written from the measured recordings alone, before any site was simulated.",
+  "amendments": [
+    "Before any hold-out simulation: the centre-time (ts) error is absolute, in seconds, because its JND is an absolute 10 ms.",
+    "Before any population simulation: Creswell rhc-bottom and rhc-mouth are excluded from the rock interiors; their 1.2-1.5 s decay is the dataset's 'cave mouths and gorge' class, cave interior being 0.5-0.6 s.",
+    "After caves were made to vary by seed, seed 3 left the rock range (2.00) because sand covered 0-40 % of the floor while the absorption had been fitted with 12 %. The sand and pool ranges were centred on 12 %.",
+    "After the first population run (procedural caves 1.84-1.93, one of six outside the rock range 1.16-1.91): default rock absorption at 125 Hz - 2 kHz was refitted to the mean decay-rate spectrum of the eight rock recordings. The population rule is therefore a regression check on that fit, not independent evidence."
+  ],
+  "chauvet": {
+    "registered": "before any Chauvet recording was analysed; no parameter was fitted to these recordings",
+    "amendment": "After the first run (tilt met; distance not met, 6 of 9 pairs inside): caves were made to vary in scale, ceiling and floor mix by seed. The ranges were chosen once from ordinary cave sizes, not fitted, but the change was prompted by this comparison, so later results are not independent evidence.",
+    "tilt": "T30(250 Hz) / T30(1 kHz) of default procedural caves (seeds 1-6) must fall inside the min-max range of the Chauvet recordings widened by 10 %",
+    "distance": "C80 near 5 m minus the C80 that Barron's revised theory predicts from the C80 near 1 m and the T30 there, mean over bands; the medians of recorded and procedural pairs must differ by at most 2 dB, and at least 7 of the 9 recorded pairs must fall inside the procedural min-max range widened by 1 dB"
+  },
+  "bands": [500, 1000, 2000],
+  "jnd": { "t30": 0.05, "edt": 0.05, "c80": 1, "d50": 0.05, "ts": 0.01 },
+  "jndSource": "ISO 3382-1:2009 Table A.1 as quoted in https://www.odeon.dk/pdf/Acoustics%202013%20Rindel.pdf Table 1",
+  "metricCode": {
+    "rule": "T30 from this package on the file the authors' table matches, against the authors' published T30",
+    "relTol": { "250": 0.06, "500": 0.06, "1000": 0.06, "2000": 0.06 }
+  },
+  "holdout": {
+    "rule": "mean over bands of |predicted - measured|, relative for t30/edt, absolute for c80 (dB), d50 and ts (s), must be <= max(jndFactor * JND, measured spread between the 1-loudspeaker and 4-loudspeaker recordings at that position)",
+    "jndFactor": 2,
+    "singleRecording": "where only one recording exists (Maes Howe) the bound is jndFactor * JND"
+  },
+  "nullModel": {
+    "rule": "a statistical model predicts the calibration position's values everywhere; the tracer's hold-out error must be at most this fraction of the null model's error",
+    "maxFractionOfNullError": 0.5
+  },
+  "controls": {
+    "closedPortal": "with the portal sealed, the prediction at the portal position must violate the hold-out bound",
+    "swappedPositions": "the prediction for one position scored against the other position's recording must violate the hold-out bound"
+  },
+  "population": {
+    "feature": "T30(250 Hz) / T30(1 kHz), per recording; T20 where T30 is unavailable",
+    "rockRange": "min and max over the cave-interior and mine recordings (tier 'population'), widened by 10 %",
+    "rule": "procedural caves with default materials must fall inside rockRange; the concert hall and auditorium recordings must fall outside it"
+  }
+}
