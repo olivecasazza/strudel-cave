@@ -7,10 +7,15 @@ const STRIDE = 12; // corner, two edges, unit normal
  * A closed triangle mesh to trace in place of a cave. `positions` holds x, y, z per vertex in
  * metres with z up; `indices` holds three vertices per triangle, or is omitted for a plain list
  * of triangles. Winding does not matter. Holes let sound out, like an open cave mouth.
+ *
+ * `surfaces` optionally names the surface of each triangle; `materials` for the trace is then
+ * keyed by those names instead of by wall, ceiling and floor.
  */
-export function makeMesh({ positions, indices }) {
+export function makeMesh({ positions, indices, surfaces }) {
   const count = (indices ? indices.length : positions.length / 3) / 3;
   if (!Number.isInteger(count) || count === 0) throw new Error('a mesh needs whole triangles');
+  if (surfaces && surfaces.length !== count) throw new Error(`${surfaces.length} surfaces for ${count} triangles`);
+  const kept = [];
   const raw = new Float64Array(count * STRIDE);
   const box = new Float64Array(count * 6);
   let n = 0;
@@ -33,6 +38,7 @@ export function makeMesh({ positions, indices }) {
     raw[o + 9] = nx / len;
     raw[o + 10] = ny / len;
     raw[o + 11] = nz / len;
+    if (surfaces) kept.push(surfaces[t]);
     n++;
   }
   if (n === 0) throw new Error('every triangle in the mesh has zero area');
@@ -71,7 +77,13 @@ export function makeMesh({ positions, indices }) {
   build(0, 0, n);
   const tri = new Float64Array(n * STRIDE);
   for (let i = 0; i < n; i++) tri.set(raw.subarray(order[i] * STRIDE, (order[i] + 1) * STRIDE), i * STRIDE);
-  return { tri, bounds: bounds.slice(0, nodes * 6), first: first.slice(0, nodes), size: size.slice(0, nodes) };
+  return {
+    tri,
+    bounds: bounds.slice(0, nodes * 6),
+    first: first.slice(0, nodes),
+    size: size.slice(0, nodes),
+    surfaces: surfaces && Array.from(order, (t) => kept[t]),
+  };
 }
 
 /** Distance at which a ray enters a node's box, or Infinity when it misses it before tMax. */
@@ -116,7 +128,8 @@ const inverse = (x) => 1 / (x || 1e-300);
 
 /**
  * Nearest triangle along a unit direction, written to `out` as { t, kind, nx, ny, nz } with the
- * normal facing the ray. Surfaces within 45 degrees of level are floor or ceiling, others wall.
+ * normal facing the ray. `kind` is the triangle's surface name; without names, surfaces within
+ * 45 degrees of level are floor or ceiling and others wall.
  */
 export function intersectMesh(mesh, p, d, out) {
   const { tri, bounds, first, size } = mesh;
@@ -149,7 +162,8 @@ export function intersectMesh(mesh, p, d, out) {
   out.nx = s * tri[o + 9];
   out.ny = s * tri[o + 10];
   out.nz = s * tri[o + 11];
-  if (out.nz > Math.SQRT1_2) out.kind = 'floor';
+  if (mesh.surfaces) out.kind = mesh.surfaces[hit];
+  else if (out.nz > Math.SQRT1_2) out.kind = 'floor';
   else if (out.nz < -Math.SQRT1_2) out.kind = 'ceiling';
   return out;
 }

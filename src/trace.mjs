@@ -264,6 +264,7 @@ export function traceEnergy(cave, src, mic, opts = {}) {
     if (!isMesh) assertOpen(cave, p, label);
     else if (!insideMesh(cave, p)) throw new Error(`${label} (${p.x}, ${p.y}, ${p.z}) is outside the mesh`);
   }
+  for (const name of new Set(cave.surfaces)) if (!o.materials[name]) throw new Error(`no material for surface ${name}`);
   const rng = mulberry32(o.seed);
   const acc = isMesh ? null : buildAccel(cave);
   const nearest = (p, d, out) => (isMesh ? intersectMesh(cave, p, d, out) : intersect(cave, acc, p, d, out));
@@ -321,7 +322,7 @@ export function traceEnergy(cave, src, mic, opts = {}) {
   const surfaceOf = (kind, x, y, z) => {
     const m = o.materials[kind];
     if (typeof m === 'function') return m(x, y, z);
-    if (kind !== 'floor') return m;
+    if (kind !== 'floor' || cave.surfaces) return m;
     if (isMesh) return m[FLOOR_ROCK];
     const cx = Math.floor(x / cave.cell);
     const cy = Math.floor(y / cave.cell);

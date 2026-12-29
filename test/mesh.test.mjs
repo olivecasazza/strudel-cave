@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { makeMesh, insideMesh, intersectMesh, flattenMesh } from '../src/mesh.mjs';
 import { caveFromPredicate, volume } from '../src/generate.mjs';
 import { traceEnergy, echogramMetrics } from '../src/trace.mjs';
-import { uniformMaterials } from '../src/materials.mjs';
+import { surface, uniformMaterials } from '../src/materials.mjs';
 import { mulberry32 } from '../src/rng.mjs';
 import { boxChords, diffuseDecayT60 } from '../src/theory.mjs';
 
@@ -109,6 +109,32 @@ test('floors, walls and ceilings use their own materials', () => {
   assert.deepEqual([down.t, down.kind, down.nz], [2, 'floor', 1]);
   assert.equal(hit([0, 0, 1]).kind, 'ceiling');
   assert.equal(hit([1, 0, 0]).kind, 'wall');
+});
+
+test('named surfaces keep their own absorption when triangles are reordered', () => {
+  // 64 triangles facing down over the plane z = 1, alternately absorbing everything and nothing.
+  const positions = [];
+  const surfaces = [];
+  for (let i = 0; i < 64; i++) {
+    const [x, y] = [(i % 8) * 2, Math.floor(i / 8) * 2];
+    // A triangle without area, dropped on the way, must not shift the names.
+    if (i === 10) positions.push(x, y, 1, x, y, 1, x, y, 1), surfaces.push('dropped');
+    positions.push(x, y, 1, x + 1, y, 1, x, y + 1, 1);
+    surfaces.push(i % 3 ? 'hard' : 'soft');
+  }
+  const mesh = makeMesh({ positions, surfaces });
+  for (let i = 0; i < 64; i++) {
+    const p = [(i % 8) * 2 + 0.2, Math.floor(i / 8) * 2 + 0.2, 0];
+    assert.equal(intersectMesh(mesh, p, [0, 0, 1], {}).kind, i % 3 ? 'hard' : 'soft');
+  }
+  // A cube whose lid takes everything decays like one whose materials name the ceiling.
+  const c = [[0, 0, 0], [4, 0, 0], [4, 4, 0], [0, 4, 0], [0, 0, 4], [4, 0, 4], [4, 4, 4], [0, 4, 4]];
+  const indices = [0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7, 0, 1, 5, 0, 5, 4, 1, 2, 6, 1, 6, 5, 2, 3, 7, 2, 7, 6, 3, 0, 4, 3, 4, 7];
+  const names = indices.filter((_, k) => k % 3 === 0).map((_, t) => (t === 2 || t === 3 ? 'lid' : 'rest'));
+  const [hard, soft] = [0.1, 0.9].map((a) => surface(new Array(7).fill(a), 1));
+  const run = (surfaces, materials) => traceEnergy(makeMesh({ positions: c.flat(), indices, surfaces }), { x: 1, y: 1, z: 1 }, { x: 3, y: 3, z: 2 }, { rays: 2000, maxTime: 1, materials });
+  assert.deepEqual(run(names, { lid: soft, rest: hard }).hist, run(undefined, { wall: hard, ceiling: soft, floor: { 0: hard } }).hist);
+  assert.throws(() => run(names, { lid: soft }), /no material for surface rest/);
 });
 
 test('a hole lets sound out, and positions outside the mesh are refused', () => {
