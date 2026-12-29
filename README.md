@@ -122,8 +122,9 @@ with an independent analysis of the same recordings. The hold-out accuracy crite
 T30 matches the published values within 6 % at four sites, but position-dependent prediction fails:
 in the Innocent Railway Tunnel the T30 error is 44 % at the portal, against a bound of 26 %, and 68
 % mid-tunnel, against a bound of 10 %. The Maes Howe EDT error is 13 % against a bound of 10 %. Of
-three spaces with published geometry and nothing fitted, one met its error bounds (BRAS seminar
-room) and two did not (BRAS coupled rooms, Munich underground station). Default procedural caves
+five spaces with published geometry and nothing fitted, one met its error bounds (BRAS seminar
+room) and four did not (BRAS coupled rooms, Munich underground station, and two halls traced as
+meshes, where C80 was met but T20 and EDT were not). Default procedural caves
 fall inside the recorded low-frequency decay tilt range for 5 of 6 seeds, not all. See
 [docs/validation.md](docs/validation.md) for every criterion and [docs/model.md](docs/model.md) for
 the model and material data.

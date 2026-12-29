@@ -121,7 +121,27 @@ benchmark states that these values do not describe the real materials. The fitte
 designed after the first result was seen, its rule was fixed before it ran, and it ran once. It
 halves the closed-door error for T20 but not for EDT or C80.
 
-BRAS scenes 10 and 11 have balconies and raised floors, which this package cannot represent.
+### BRAS halls
+
+Rooms CR3 (small hall of the Konzerthaus Berlin, 2350 m3 plus attic) and CR4 (Auditorium Maximum, TU
+Berlin, 8650 m3) of [version 3](https://doi.org/10.14279/depositonce-6726.3) of the same benchmark,
+traced as triangle meshes. Rules are in `validation/halls.json`; rules and predictions were committed
+before any recording was read, and nothing was fitted. Two loudspeaker and five microphone positions
+per hall, 500 Hz to 2 kHz.
+
+| Published initial absorption | Bound | CR3 | CR4 |
+|:--|--:|--:|--:|
+| T20 | 10 % | 27.2 %, not met | 11.4 %, not met |
+| EDT | 10 % | 14.6 %, not met | 12.6 %, not met |
+| C80 | 2 dB | 1.16 dB, met | 1.44 dB, met |
+| EDT closer than the same value at every seat | 14.5 %, 12.3 % | Not met | Not met |
+| C80 closer than the same value at every seat | 1.17 dB, 1.59 dB | Met, by 0.01 dB | Met |
+
+With the benchmark's fitted absorption T20 is 26 % and 17 % too long and EDT 16 % and 16 % too long,
+so by the registered reading the tracer or its scattering is at fault, not only the materials. As in
+the seminar room, that set was adjusted with Eyring's formula, which a hall with uneven absorption
+need not follow, so it does not settle the cause. The largest single error is T20 at 500 Hz in CR3,
+59 % with the initial set.
 
 ### Munich underground station
 
@@ -251,6 +271,7 @@ the JSON files and from the sections above; where none is stated there, it says 
 | `validation/calibration.json` | Absorption fitted to OpenAIR recordings of Maes Howe and the Innocent Railway Tunnel | CC BY 4.0 (the OpenAIR licence) |
 | `validation/thresholds.json` | Written by the authors; the population range is derived from OpenAIR cave and mine recordings | CC BY 4.0 for the OpenAIR-derived values; not stated for the rest |
 | `validation/bras.json`, `validation/bras-predictions.json` | BRAS scene 9, seminar room, Aspöck, Brinkmann, Ackermann, Weinzierl, Vorländer, https://doi.org/10.14279/depositonce-6726.2 | CC BY-SA 4.0 |
+| `validation/halls.json`, `validation/halls-predictions.json` | BRAS rooms CR3 and CR4, same authors, https://doi.org/10.14279/depositonce-6726.3 | CC BY-SA 4.0 |
 | `validation/bras8.json`, `validation/bras8-door-predictions.json`, `validation/bras8-predictions-*.json` | BRAS scene 8, laboratory room coupled to a reverberation chamber, same DOI | CC BY-SA 4.0 |
 | `validation/station.json`, `validation/station-fitted.json`, `validation/station-predictions.json` | Hladek and Seeber, Underground station environment (Theresienstrasse, Munich), https://doi.org/10.5281/zenodo.6025631 | CC BY-NC 4.0 |
 | `validation/flair.json`, `validation/flair-geometry.json`, `validation/flair-predictions.json` | Sundstrom, Elvander and Jakobsson, FLAIR (Lund University), https://doi.org/10.5281/zenodo.17037517 | CC BY 4.0 |
