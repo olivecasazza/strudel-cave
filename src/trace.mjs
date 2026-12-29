@@ -1,5 +1,6 @@
 import { mulberry32 } from './rng.mjs';
 import { contour, ceilAt, assertOpen } from './generate.mjs';
+import { insideMesh, intersectMesh } from './mesh.mjs';
 import { OCTAVE_BANDS, airEnergyCoefficients, FLOOR_ROCK } from './materials.mjs';
 import { DEFAULT_MATERIALS } from './materials.mjs';
 import { analyseBand } from './metrics.mjs';
@@ -225,7 +226,8 @@ function intersectBoxes(boxes, p, d, out) {
 }
 
 /**
- * Monte Carlo energy-decay trace from an impulsive omni source to an omni receiver.
+ * Monte Carlo energy-decay trace from an impulsive omni source to an omni receiver, in a cave
+ * or in a mesh from `makeMesh`.
  *
  * Rays carry per-octave-band energy, lose it to surface absorption and air absorption, and
  * reflect specularly or (with the surface's scattering probability) diffusely. Reflected
@@ -257,10 +259,14 @@ export function traceEnergy(cave, src, mic, opts = {}) {
     maxBounces: 4000,
     ...opts,
   };
-  assertOpen(cave, src, 'source');
-  assertOpen(cave, mic, 'receiver');
+  const isMesh = cave.tri !== undefined;
+  for (const [label, p] of [['source', src], ['receiver', mic]]) {
+    if (!isMesh) assertOpen(cave, p, label);
+    else if (!insideMesh(cave, p)) throw new Error(`${label} (${p.x}, ${p.y}, ${p.z}) is outside the mesh`);
+  }
   const rng = mulberry32(o.seed);
-  const acc = buildAccel(cave);
+  const acc = isMesh ? null : buildAccel(cave);
+  const nearest = (p, d, out) => (isMesh ? intersectMesh(cave, p, d, out) : intersect(cave, acc, p, d, out));
   const binDt = o.binMs / 1000;
   const nbins = Math.ceil(o.maxTime / binDt);
   const mk = () => Array.from({ length: NB }, () => new Float64Array(nbins));
@@ -290,7 +296,7 @@ export function traceEnergy(cave, src, mic, opts = {}) {
   {
     const hit = {};
     const dir = [dx / dist, dy / dist, dz / dist];
-    const t = intersectBoxes(o.boxes, [src.x, src.y, src.z], dir, intersect(cave, acc, [src.x, src.y, src.z], dir, hit)).t;
+    const t = intersectBoxes(o.boxes, [src.x, src.y, src.z], dir, nearest([src.x, src.y, src.z], dir, hit)).t;
     direct.visible = t >= dist - 1e-6;
     if (direct.visible) {
       const k = Math.floor(direct.time / binDt);
@@ -316,6 +322,7 @@ export function traceEnergy(cave, src, mic, opts = {}) {
     const m = o.materials[kind];
     if (typeof m === 'function') return m(x, y, z);
     if (kind !== 'floor') return m;
+    if (isMesh) return m[FLOOR_ROCK];
     const cx = Math.floor(x / cave.cell);
     const cy = Math.floor(y / cave.cell);
     const id = cave.floorMaterial[cy * cave.w + cx] ?? FLOOR_ROCK;
@@ -343,7 +350,7 @@ export function traceEnergy(cave, src, mic, opts = {}) {
     let bounces = 0;
     const e0 = 1 / o.rays;
     for (;;) {
-      intersect(cave, acc, pos, dir, hit);
+      nearest(pos, dir, hit);
       if (o.boxes.length) intersectBoxes(o.boxes, pos, dir, hit);
       const L = hit.t;
       if (L === Infinity) {

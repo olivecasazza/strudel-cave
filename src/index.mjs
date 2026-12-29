@@ -1,6 +1,7 @@
 export * from './generate.mjs';
 export * from './materials.mjs';
 export * from './trace.mjs';
+export { makeMesh, insideMesh, flattenMesh } from './mesh.mjs';
 export * from './edit.mjs';
 export * from './synth.mjs';
 export * from './metrics.mjs';

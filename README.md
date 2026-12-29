@@ -91,6 +91,20 @@ The profile also carries `metrics` (T30, EDT, C80, Ts per octave band), `seconds
 import { buildProfile } from 'strudel-cave/core'
 ```
 
+### Trace a 3D scan
+
+`traceEnergy` also takes a closed triangle mesh, in metres with z up, for shapes a floor plan
+cannot hold. `flattenMesh` turns the same mesh into a cave, to compare the two. After `v0.1.0`.
+
+```js
+import { makeMesh, flattenMesh, traceEnergy } from 'strudel-cave/core'
+
+const mesh = makeMesh({ positions, indices })
+const trace = traceEnergy(mesh, source, mic)
+const { cave, kept, place } = flattenMesh(mesh) // kept: share of the volume that survives
+const flat = traceEnergy(cave, place(source), place(mic))
+```
+
 ## Nix flake input
 
 ```nix
