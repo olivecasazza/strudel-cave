@@ -115,6 +115,12 @@ const flat = traceEnergy(cave, place(source), place(mic))
 }
 ```
 
+`processComposeModules.default` is a
+[process-compose-flake](https://github.com/Platonic-Systems/process-compose-flake) module that adds
+a `strudel-cave` process serving the package. `strudel-cave.port` sets the port (default 4173). It
+builds from the consumer's `pkgs`; set `inputs.nixpkgs.follows` so the stack and this flake share
+one build.
+
 ## Accuracy
 
 The reverb is physically based: the solver agrees with exact solutions and the metric code agrees

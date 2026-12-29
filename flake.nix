@@ -64,5 +64,7 @@
       overlays.default = final: _prev: {
         strudel-cave = final.callPackage ./nix/package.nix { };
       };
+
+      processComposeModules.default = ./nix/layer.nix;
     };
 }
