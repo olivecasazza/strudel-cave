@@ -1,0 +1,12 @@
+{
+  "source": "Aspoeck, Brinkmann, Ackermann, Weinzierl, Vorlaender: BRAS, Benchmark for Room Acoustical Simulation, version 3, rooms CR3 (small hall of the Konzerthaus Berlin) and CR4 (Auditorium Maximum, TU Berlin), CC BY-SA 4.0, https://doi.org/10.14279/depositonce-6726.3",
+  "registered": "Written before any recording, or any result, of either hall was read or analysed. Seen beforehand: geometry, positions, volumes, the names of the material files, and a broadband direct-to-reverberant ratio for each hall in the RIRDB index.",
+  "bands": [500, 1000, 2000],
+  "pairs": "dodecahedron loudspeaker, LS1 and LS2 with MP1 to MP5, in each hall",
+  "rule": "in each hall, mean over pairs and bands of |predicted - measured| at most the bound, with the initial absorption estimates and published scattering; nothing is fitted",
+  "bounds": { "t20": 0.1, "edt": 0.1, "c80": 2 },
+  "boundNote": "the bounds of bras.json: relative for t20 and edt, dB for c80",
+  "position": "in each hall, the edt and c80 errors are below those of a model giving every pair the simulated mean",
+  "reported": "the same with the fitted absorption (t20 is then not independent) and the error a perfect model would score, from single synthesised responses",
+  "reading": "All met in both halls: the tracer predicts real rooms with complex shapes from published data. t20 not met with initial but met with fitted absorption: the published materials were wrong. edt or c80 not met with fitted absorption: the tracer or its scattering is at fault. The position rule not met: the tracer does not resolve differences between seats. The halls are not caves; meeting every rule validates the acoustics, not the cave materials."
+}
