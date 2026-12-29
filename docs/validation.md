@@ -143,6 +143,21 @@ the seminar room, that set was adjusted with Eyring's formula, which a hall with
 need not follow, so it does not settle the cause. The largest single error is T20 at 500 Hz in CR3,
 59 % with the initial set.
 
+A comparison made after scoring points to the inputs instead. [Auralis](https://github.com/auralis-project/auralis),
+a separate simulator, publishes results for the same halls, positions and materials. Means over ten
+pairs, initial set, omnidirectional source, at 500 Hz, 1 kHz and 2 kHz:
+
+| T20, s | CR3 | CR4 |
+|:--|:--|:--|
+| Recorded | 1.28, 1.34, 1.31 | 2.10, 2.11, 1.84 |
+| This package | 2.03, 1.60, 1.31 | 2.34, 2.06, 1.49 |
+| Auralis | 1.77, 1.38, 1.12 | 2.20, 2.04, 1.52 |
+| Mean error of Auralis | 19.1 % | 9.4 % |
+
+Its EDT errors are 17.0 % and 12.5 %. The two agree within 7 % in CR4; in CR3 this package gives 15 to
+17 % longer T20 than Auralis, which is unexplained. Synthesis accounts for about 5 % of T20 at 500 Hz.
+The registered result stands.
+
 ### Munich underground station
 
 A 120 m platform hall with published laser-calibrated geometry, two omnidirectional source positions
