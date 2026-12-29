@@ -158,6 +158,31 @@ Its EDT errors are 17.0 % and 12.5 %. The two agree within 7 % in CR4; in CR3 th
 17 % longer T20 than Auralis, which is unexplained. Synthesis accounts for about 5 % of T20 at 500 Hz.
 The registered result stands.
 
+### York Minster Chapter House
+
+An octagonal stone building, 5280 m3, with a [published](https://doi.org/10.3390/acoustics2010003) plan,
+dimensions, surface areas, absorption and scattering, and
+[18 recordings](https://doi.org/10.5281/zenodo.4040994) from two source positions (Alvarez-Morales, Lopez
+and Alvarez-Corbacho). Rules, model and predictions were committed before the recordings they predict
+were read; rules and assumptions are in `validation/york.json`.
+
+| Mean error, 500 Hz to 2 kHz | Bound | Published absorption, 18 pairs | Fitted to T20 of one pair, other 17 predicted | Perfect model |
+|:--|--:|--:|--:|--:|
+| T20 | 10 % | 4.4 %, met | 2.4 %, met | 1.3 % |
+| EDT | 10 % | 4.7 %, met | 4.7 %, met | 2.3 % |
+| C80 | 2 dB | 0.94 dB, met | 0.95 dB, met | 0.72 dB |
+| EDT closer than a position-blind model | | Not met (3.9 %) | Not met (2.9 %) | |
+| C80 closer than a position-blind model | | Met (1.14 dB) | Met (1.28 dB) | |
+
+The authors tuned the published absorption to the measured mean reverberation time with another
+simulator, so T20 in the first column is not independent. The fit changed absorption by -13 %, -6 % and
+-1 % at 500 Hz, 1 kHz and 2 kHz.
+
+Decay times differ little between places in this room: reusing the fitted recording everywhere gives
+1.9 % for T20 and 2.9 % for EDT, less than the tracer's errors. C80 does depend on place, and there the
+tracer is closer. The result validates level and clarity in a simple stone room, not cave geometry or
+cave materials.
+
 ### Munich underground station
 
 A 120 m platform hall with published laser-calibrated geometry, two omnidirectional source positions
@@ -288,6 +313,7 @@ the JSON files and from the sections above; where none is stated there, it says 
 | `validation/bras.json`, `validation/bras-predictions.json` | BRAS scene 9, seminar room, Aspöck, Brinkmann, Ackermann, Weinzierl, Vorländer, https://doi.org/10.14279/depositonce-6726.2 | CC BY-SA 4.0 |
 | `validation/halls.json`, `validation/halls-predictions.json` | BRAS rooms CR3 and CR4, same authors, https://doi.org/10.14279/depositonce-6726.3 | CC BY-SA 4.0 |
 | `validation/bras8.json`, `validation/bras8-door-predictions.json`, `validation/bras8-predictions-*.json` | BRAS scene 8, laboratory room coupled to a reverberation chamber, same DOI | CC BY-SA 4.0 |
+| `validation/york.json`, `validation/york.mjs`, `validation/york-predictions-*.json` | York Minster Chapter House, Alvarez-Morales, Lopez and Alvarez-Corbacho, https://doi.org/10.3390/acoustics2010003 and https://doi.org/10.5281/zenodo.4040994 | CC BY 4.0 (article); CC BY-NC-SA 4.0 in the recordings archive, CC BY 4.0 on its record page |
 | `validation/station.json`, `validation/station-fitted.json`, `validation/station-predictions.json` | Hladek and Seeber, Underground station environment (Theresienstrasse, Munich), https://doi.org/10.5281/zenodo.6025631 | CC BY-NC 4.0 |
 | `validation/flair.json`, `validation/flair-geometry.json`, `validation/flair-predictions.json` | Sundstrom, Elvander and Jakobsson, FLAIR (Lund University), https://doi.org/10.5281/zenodo.17037517 | CC BY 4.0 |
 | `validation/parpallo.json`, `validation/parpallo-predictions.json` | J. Jimenez, Estudio de las Caracteristicas Acusticas de la Cueva del Parpallo, Universitat Politecnica de Valencia, 2008 | not stated |
