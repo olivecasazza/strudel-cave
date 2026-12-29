@@ -1,0 +1,14 @@
+{
+  "source": "Alvarez-Morales, Lopez, Alvarez-Corbacho: The Acoustic Environment of York Minster's Chapter House, Acoustics 2(1), 2020, https://doi.org/10.3390/acoustics2010003 (CC BY 4.0); recordings https://doi.org/10.5281/zenodo.4040994 (record page: CC BY 4.0, files: CC BY-NC-SA 4.0)",
+  "registered": "Written before any recording, or any measured value, was read. Seen beforehand: dimensions, plan, surface areas and the authors' absorption and scattering, which they tuned until their own simulation matched the measured mean reverberation time.",
+  "bands": [500, 1000, 2000],
+  "fitPair": "S1_R07",
+  "published": "Published absorption, nothing fitted here, 18 pairs. T20 is not independent of the recordings, because of the authors' tuning; EDT and C80 at each seat are.",
+  "fitted": "One factor per octave band on all absorption, fitted to T20 of fitPair alone; the other 17 pairs predicted. The main test.",
+  "rule": "mean over pairs and bands of |predicted - measured| at most the bound",
+  "bounds": { "t20": 0.1, "edt": 0.1, "c80": 2 },
+  "boundNote": "the bounds of bras.json: relative for t20 and edt, dB for c80",
+  "position": "edt and c80 errors below those of a position-blind model: the simulated mean for published, the recording of fitPair reused everywhere for fitted",
+  "assumed": "microphones 1.2 m above the floor (not stated); source 2 at the centre of the octagon; heights read from the published elevation; upper walls set in from 19.2 m to 18.47 m so that the volume is the published 5280 m3; stall niches and window tracery modelled flat, with absorption scaled so that area times absorption equals the published value for each material",
+  "reading": "Fitted rules met: from one measurement the tracer predicts other seats of a stone building. T20 met but the position rule not: only the overall decay is predicted. A church is not a cave; this validates the acoustics, not cave materials."
+}
