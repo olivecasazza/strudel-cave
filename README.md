@@ -11,7 +11,7 @@ Plain ES modules, no dependencies and no build step. Node 22 or later for the lo
 In the Strudel REPL at https://strudel.cc:
 
 ```js
-const { cave } = await import('https://cdn.jsdelivr.net/gh/ocasazza/strudel-cave@v0.1.0/src/strudel.mjs')
+const { cave } = await import('https://cdn.jsdelivr.net/gh/olivecasazza/strudel-cave@v0.1.0/src/strudel.mjs')
 const c = await cave({ seed: 7 })
 
 c.edit()                     // draw the cave while it plays
@@ -31,7 +31,7 @@ patterns. Patterns can then call `await cave({ seed: 7 })` directly.
 ### Run it locally
 
 ```
-nix run github:ocasazza/strudel-cave     # serves http://localhost:4173/src/strudel.mjs
+nix run github:olivecasazza/strudel-cave     # serves http://localhost:4173/src/strudel.mjs
 npm run serve                                # the same, from a checkout; PORT overrides 4173
 ```
 
