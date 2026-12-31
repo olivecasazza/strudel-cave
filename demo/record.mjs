@@ -76,12 +76,28 @@ await run('$: s("bd*2, ~ cp")');
 await pause(5000);
 
 await caption('cave() traces a generated cave; .cave(c) plays the pattern through it.');
-await run('const c = await cave({ seed: 7 })\n$: s("bd*2, ~ cp").cave(c)');
+await pause(3000);
+
+await caption('Vocal demo: a speech voice from dirt-samples, traced through the cave.');
+await run('$: s("speech").cave(await cave({ seed: 7 }))');
+await pause(8000);
+
+await caption('Back to the drum pattern in cave 7.');
+await run('$: s("bd*2, ~ cp").cave(await cave({ seed: 7 }))');
+await pause(5000);
 await caption('The same pattern in cave 7.');
 await pause(8000);
 
 await caption('c.edit() opens the cave: draw it while it plays.');
-await run('const c = await cave({ seed: 7 })\nc.edit()\n$: s("bd*2, ~ cp").cave(c)');
+await pause(2000);
+
+await caption('A voice through the carved cave.');
+await run('const c = await cave({ seed: 7 })\nc.edit()\n$: s("speakspell").cave(c)');
+await pause(8000);
+
+await caption('Back to drums with the edited cave.');
+await run('$: s("bd*2, ~ cp").cave(await cave({ seed: 7 }))');
+await pause(5000);
 await page.locator('canvas[aria-label^="Floor plan"]').waitFor();
 await pause(2500);
 
