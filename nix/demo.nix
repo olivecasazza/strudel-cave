@@ -1,4 +1,5 @@
 # Records the demo video: the real plugin in the Strudel web build, headless Chromium, an MP4 with sound.
+# Also writes a silent GIF beside it, for the README.
 # Usage: nix run .#demo [-- OUTPUT.mp4]
 { pkgs, src }:
 
@@ -12,6 +13,9 @@ pkgs.writeShellApplication {
     export PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1
     export DEMO_OUT="''${1:-$PWD/strudel-cave-demo.mp4}"
     cd "${src}/demo"
-    exec node record.mjs
+    node record.mjs
+    ffmpeg -y -loglevel error -i "$DEMO_OUT" \
+      -vf "fps=8,scale=640:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=96[p];[b][p]paletteuse=dither=bayer:bayer_scale=4" \
+      "''${DEMO_OUT%.mp4}.gif"
   '';
 }

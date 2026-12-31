@@ -6,9 +6,9 @@ stereo impulse response that Strudel's `ir` control plays.
 
 Plain ES modules, no dependencies and no build step. Node 22 or later for the local server.
 
-<video src="https://github.com/olivecasazza/strudel-cave/raw/demo-assets/strudel-cave-demo.mp4" controls muted width="720"></video>
+[![strudel-cave demo](https://github.com/olivecasazza/strudel-cave/raw/demo-assets/strudel-cave-demo.gif)](https://github.com/olivecasazza/strudel-cave/raw/demo-assets/strudel-cave-demo.mp4)
 
-[Demo video](https://github.com/olivecasazza/strudel-cave/raw/demo-assets/strudel-cave-demo.mp4), recorded
+The GIF is silent; click it for the [video with sound](https://github.com/olivecasazza/strudel-cave/raw/demo-assets/strudel-cave-demo.mp4), recorded
 by CI on every change to `src/` or `demo/`. `nix run .#demo -- demo.mp4` records it locally.
 
 ## Quick start
