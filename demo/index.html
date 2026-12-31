@@ -1,0 +1,43 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>strudel-cave demo</title>
+<style>
+  html { zoom: 1.3; }
+  html, body { margin: 0; height: 100%; background: #0d0d0d; color: #eee; }
+  h1 { font: 600 20px system-ui, sans-serif; margin: 18px 22px 4px; }
+  #sub { font: 13px system-ui, sans-serif; color: #999; margin: 0 22px 14px; }
+  #code { margin: 0 22px; padding: 14px 16px; width: 520px; min-height: 120px; box-sizing: border-box; background: #181818;
+    border-radius: 8px; font: 14px/1.5 ui-monospace, monospace; color: #c8e6c9; white-space: pre-wrap; }
+  #start { margin: 16px 22px; padding: 8px 18px; font: 600 15px system-ui, sans-serif; cursor: pointer; }
+  #caption { position: fixed; left: 22px; top: 230px; width: 440px; text-align: left; pointer-events: none; z-index: 20000;
+    font: 600 19px/1.3 system-ui, sans-serif; color: #fff; }
+  #caption span { background: #262626; padding: 7px 16px; border-radius: 8px; display: inline-block; }
+</style>
+<h1>strudel-cave</h1>
+<p id="sub">Procedural caves and ray-traced reverb for Strudel</p>
+<pre id="code">// press Start audio</pre>
+<button id="start">Start audio</button>
+<div id="caption"></div>
+<!-- Same pinned build and hash as the Strudel Jam plugin loads. -->
+<script src="https://unpkg.com/@strudel/web@1.2.5" integrity="sha384-+ta8QlcEMbUi0Gycvj7KQKYP7Xt8JC3BwdhaojuF5Pez+WZEdIAbaZzAwawkRqc9" crossorigin="anonymous"></script>
+<script type="module">
+  window.evalError = null;
+  document.getElementById('start').onclick = async (event) => {
+    event.target.remove();
+    window.repl = await initStrudel({
+      prebake: async () => {
+        globalThis.cave = (await import('/src/strudel.mjs')).cave;
+        await samples('github:tidalcycles/dirt-samples');
+      },
+      onEvalError: (error) => (window.evalError = String(error)),
+    });
+    window.ready = true;
+  };
+  // Shows the code in the page and evaluates it in the REPL.
+  window.demoRun = async (code) => {
+    document.getElementById('code').textContent = code;
+    window.evalError = null;
+    await window.repl.evaluate(code);
+    if (window.evalError) throw new Error(window.evalError);
+  };
+</script>

@@ -12,12 +12,17 @@
       packages = forAllSystems (pkgs: rec {
         strudel-cave = pkgs.callPackage ./nix/package.nix { };
         default = strudel-cave;
+        demo = pkgs.callPackage ./nix/demo.nix { src = self; };
       });
 
       apps = forAllSystems (pkgs: {
         default = {
           type = "app";
           program = "${self.packages.${pkgs.stdenv.hostPlatform.system}.strudel-cave}/bin/strudel-cave";
+        };
+        demo = {
+          type = "app";
+          program = "${self.packages.${pkgs.stdenv.hostPlatform.system}.demo}/bin/strudel-cave-demo";
         };
       });
 
