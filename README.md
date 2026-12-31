@@ -8,8 +8,9 @@ Plain ES modules, no dependencies and no build step. Node 22 or later for the lo
 
 [![strudel-cave demo](https://github.com/olivecasazza/strudel-cave/raw/demo-assets/strudel-cave-demo.gif)](https://github.com/olivecasazza/strudel-cave/raw/demo-assets/strudel-cave-demo.mp4)
 
-The GIF is silent; click it for the [video with sound](https://github.com/olivecasazza/strudel-cave/raw/demo-assets/strudel-cave-demo.mp4), recorded
-by CI on every change to `src/` or `demo/`. `nix run .#demo -- demo.mp4` records it locally.
+https://github.com/olivecasazza/strudel-cave/raw/demo-assets/strudel-cave-demo.mp4
+
+The GIF is silent; the link above is the video with sound. CI records both on every change to `src/` or `demo/`. `nix run .#demo -- demo.mp4` records it locally.
 
 ## Quick start
 
