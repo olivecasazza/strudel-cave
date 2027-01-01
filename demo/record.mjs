@@ -79,7 +79,7 @@ await caption('cave() traces a generated cave; .cave(c) plays the pattern throug
 await pause(3000);
 
 await caption('Vocal demo: a speech voice from dirt-samples, traced through the cave.');
-await run('$: s("speech").cave(await cave({ seed: 7 }))');
+await run('const c = await cave({ seed: 7 })\n$: s("speech").cave(c)');
 await pause(8000);
 
 await caption('Back to the drum pattern in cave 7.');
