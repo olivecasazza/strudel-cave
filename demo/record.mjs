@@ -75,12 +75,13 @@ await caption('A dry pattern.');
 await run('$: s("bd*2, ~ cp")');
 await pause(5000);
 
-await caption('cave() traces a generated cave; .cave(c) plays the pattern through it.');
-await pause(3000);
+await caption('cave() traces a generated cave once, so later sections reuse it without a trace gap.');
+await run('globalThis.c7 = await cave({ seed: 7 })');
+await pause(1500);
 
-await caption('Vocal demo: a speech voice from dirt-samples, traced through the cave.');
-await run('const c = await cave({ seed: 7 })\n$: s("speech").cave(c)');
-await pause(8000);
+await caption('Vocal demo: spoken words from dirt-samples, one each cycle, through the cave.');
+await run('const c = globalThis.c7\n$: s("speech").n("<0 1 2 3 4 5>").slow(8).cave(c)');
+await pause(14000);
 
 await caption('Back to the drum pattern in cave 7.');
 await run('$: s("bd*2, ~ cp").cave(await cave({ seed: 7 }))');
@@ -91,9 +92,9 @@ await pause(8000);
 await caption('c.edit() opens the cave: draw it while it plays.');
 await pause(2000);
 
-await caption('A voice through the carved cave.');
-await run('const c = await cave({ seed: 7 })\nc.edit()\n$: s("speakspell").cave(c)');
-await pause(8000);
+await caption('A counting voice through the carved cave.');
+await run('const c = globalThis.c7\nc.edit()\n$: s("speakspell").n(run(12)).slow(8).cave(c)');
+await pause(16000);
 
 await caption('Back to drums with the edited cave.');
 await run('$: s("bd*2, ~ cp").cave(await cave({ seed: 7 }))');
