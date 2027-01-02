@@ -80,7 +80,7 @@ await run('globalThis.c7 = await cave({ seed: 7 })');
 await pause(1500);
 
 await caption('Vocal demo: spoken words from dirt-samples, one each cycle, through the cave.');
-await run('const c = globalThis.c7\n$: s("speech").n("<0 1 2 3 4 5>").slow(8).cave(c)');
+await run('globalThis.c = globalThis.c7\n$: s("speech").n("<0 1 2 3 4 5>").slow(8).cave(globalThis.c)');
 await pause(14000);
 
 await caption('Back to the drum pattern in cave 7.');
@@ -93,7 +93,7 @@ await caption('c.edit() opens the cave: draw it while it plays.');
 await pause(2000);
 
 await caption('A counting voice through the carved cave.');
-await run('const c = globalThis.c7\nc.edit()\n$: s("speakspell").n(run(12)).slow(8).cave(c)');
+await run('globalThis.c = globalThis.c7\nglobalThis.c.edit()\n$: s("speakspell").n(run(12)).slow(8).cave(globalThis.c)');
 await pause(16000);
 
 await caption('Back to drums with the edited cave.');
